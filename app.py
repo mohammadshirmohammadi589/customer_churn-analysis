@@ -7,7 +7,23 @@ import plotly.express as px
 import streamlit as st
 
 APP_DIR = Path(__file__).resolve().parent
-MODEL_PATH = APP_DIR / "voting_classifier_final_model.pkl"
+from pathlib import Path
+import pickle
+
+BASE_DIR = Path(__file__).resolve().parent
+
+MODEL_PATH = (
+    BASE_DIR
+    / "models"
+    / "voting_classifier_final_model.pkl"
+)
+
+if not MODEL_PATH.exists():
+    st.error(f"Model file not found: {MODEL_PATH}")
+    st.stop()
+
+with open(MODEL_PATH, "rb") as file:
+    model = pickle.load(file)
 DEMO_DATA_PATH = APP_DIR / "WA_Fn-UseC_-Telco-Customer-Churn.csv"
 
 FEATURES = [
