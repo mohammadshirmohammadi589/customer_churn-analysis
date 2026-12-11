@@ -22,8 +22,7 @@ if not MODEL_PATH.exists():
     st.error(f"Model file not found: {MODEL_PATH}")
     st.stop()
 
-with open(MODEL_PATH, "rb") as file:
-    model = pickle.load(file)
+model = joblib.load(MODEL_PATH)
 DEMO_DATA_PATH = APP_DIR / "WA_Fn-UseC_-Telco-Customer-Churn.csv"
 
 FEATURES = [
